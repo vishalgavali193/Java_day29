@@ -1,0 +1,174 @@
+JOINS in MYSQL --------
+
+What is JOIN in MySQL?
+
+JOIN is used to combine rows from two or more tables based on a related column.
+
+----------------------------------------------------------------------------------
+Types of JOIN in MySQL
+
+There are mainly 5 types:
+
+INNER JOIN
+
+LEFT JOIN
+
+RIGHT JOIN
+
+FULL JOIN (not directly supported in MySQL)
+
+CROSS JOIN
+
+----------------------------------------------------------------------------------
+1️⃣ INNER JOIN
+
+👉 What it does:
+
+Returns only matching rows from both tables.
+
+Only common data milega.
+
+Query:
+SELECT students.name, courses.course
+FROM students
+INNER JOIN courses
+ON students.id = courses.student_id;
+
+Output:
+name	course
+Amit	Java
+Ravi	Python
+
+Priya nahi aayegi kyunki uska course nahi hai.
+
+📌 Most commonly used JOIN.
+
+2️⃣ LEFT JOIN (LEFT OUTER JOIN)
+
+👉 What it does:
+
+Returns:
+
+All rows from LEFT table
+
+Matching rows from right table
+
+If no match → NULL
+
+Query:
+SELECT students.name, courses.course
+FROM students
+LEFT JOIN courses
+ON students.id = courses.student_id;
+
+Output:
+name	course
+Amit	Java
+Ravi	Python
+Priya	NULL
+
+Priya bhi aayegi 💪
+Course nahi hai toh NULL.
+
+3️⃣ RIGHT JOIN (RIGHT OUTER JOIN)
+
+👉 What it does:
+
+Returns:
+
+All rows from RIGHT table
+
+Matching rows from left table
+
+No match → NULL
+
+Query:
+SELECT students.name, courses.course
+FROM students
+RIGHT JOIN courses
+ON students.id = courses.student_id;
+
+
+Agar right table mein extra data hoga, woh dikhega.
+
+4️⃣ FULL JOIN (FULL OUTER JOIN)
+
+👉 What it does:
+
+Returns:
+
+All rows from LEFT
+
+All rows from RIGHT
+
+Matching where possible
+
+Otherwise NULL
+
+⚠ Important:
+MySQL directly support nahi karta FULL JOIN.
+
+But you can simulate using:
+
+SELECT * FROM students
+LEFT JOIN courses
+ON students.id = courses.student_id
+
+UNION
+
+SELECT * FROM students
+RIGHT JOIN courses
+ON students.id = courses.student_id;
+
+5️⃣ CROSS JOIN
+
+👉 What it does:
+
+Every row from first table joins with every row from second table.
+
+Mathematically:
+
+m rows × n rows = m*n result
+
+Query:
+SELECT students.name, courses.course
+FROM students
+CROSS JOIN courses;
+
+
+If:
+
+3 students
+
+2 courses
+
+Output → 6 rows 😳
+Use carefully.
+----------------------------------------------------------------------------------------------
+
+🪟 What is a VIEW in MySQL?
+
+Simple definition:
+
+A VIEW is a virtual table based on a SQL query.
+
+Virtual table matlab?
+
+👉 Data physically store nahi hota.
+👉 Bas ek saved query hoti hai.
+👉 Jab bhi view ko call karte ho — original tables se data fetch hota hai.
+
+🧠 Simple Soch
+
+Normal table:
+
+Data store karta hai.
+
+View:
+
+Data store nahi karta.
+
+Sirf query store karta hai.
+
+Matlab view ek shortcut hai.
+
